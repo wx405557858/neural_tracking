@@ -1,0 +1,11 @@
+[project]
+name = "neural-tracking"
+version = "0.0.0"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+  "numba>=0.56",
+  "numpy>=1.22,<2",
+  "opencv-python>=4.6",
+  "tqdm>=4.60",
+  "torch>=2.0",
+]

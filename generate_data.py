@@ -1,6 +1,5 @@
 import cv2
 import numpy as np
-import matplotlib.pyplot as plt
 import random
 import time
 import numba
@@ -218,10 +217,10 @@ def generate_img(batch_size=32, setting=None):
         #         print(xind)
         #         print(yind)
 
-        xind = (xind.reshape([1, -1])[0]).astype(np.int)
-        yind = (yind.reshape([1, -1])[0]).astype(np.int)
-        xind += (np.random.random(xind.shape) * 2 - 1).astype(np.int)
-        yind += (np.random.random(xind.shape) * 2 - 1).astype(np.int)
+        xind = (xind.reshape([1, -1])[0]).astype(int)
+        yind = (yind.reshape([1, -1])[0]).astype(int)
+        xind += (np.random.random(xind.shape) * 2 - 1).astype(int)
+        yind += (np.random.random(xind.shape) * 2 - 1).astype(int)
 
         for i in range(batch_size):
             xx = xx0 + (np.random.random(xx0.shape) * 2 - 1)
@@ -299,3 +298,7 @@ def generate_img(batch_size=32, setting=None):
         Y_list = Y
 
         yield X, Y_list
+
+
+if __name__ == "__main__":
+    next(generate_img(1))
